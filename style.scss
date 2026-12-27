@@ -14,12 +14,77 @@
 /* MY RULES */
 /************/
 
-.post-categories {
-  font-size: 0.85em;
-  color: #888;
-  margin: -0.4em 0 0.6em;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.blog-tabs {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 24px;
+
+  @include mobile {
+    display: block;
+  }
+}
+
+.blog-tab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: sticky;
+  top: 20px;
+
+  @include mobile {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    position: static;
+  }
+}
+
+.blog-tab {
+  background: transparent;
+  border: 0;
+  color: $gray;
+  cursor: pointer;
+  font-family: $nanum;
+  font-size: 18px;
+  padding: 8px 12px;
+  text-align: left;
+
+  &:hover,
+  &:focus-visible,
+  &[aria-selected="true"] {
+    color: $darkerGray;
+  }
+
+  &[aria-selected="true"] {
+    font-weight: bold;
+  }
+}
+
+.blog-tab-panel {
+  &[hidden] {
+    display: none;
+  }
+}
+
+.category-posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li {
+    padding: 0 0 24px;
+  }
+
+  h3 {
+    margin: 0;
+  }
+
+  .date {
+    font-size: 0.85em;
+    margin: 0 0 8px;
+  }
 }
 
 .intro {
