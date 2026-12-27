@@ -17,19 +17,18 @@ title: 📝 blog
           {% assign visible_category_count = visible_category_count | plus: 1 %}
           <button
             id="{{ category_name | slugify }}-tab"
-            class="blog-tab{% if visible_category_count == 1 %} is-active{% endif %}"
+            class="blog-tab"
             type="button"
             role="tab"
             aria-controls="{{ category_name | slugify }}-panel"
-            aria-selected="{% if visible_category_count == 1 %}true{% else %}false{% endif %}"
-            tabindex="{% if visible_category_count == 1 %}0{% else %}-1{% endif %}">
+            aria-selected="{% if visible_category_count == 1 %}true{% else %}false{% endif %}">
             {{ category_name | capitalize }}
           </button>
         {% endif %}
       {% endfor %}
     </div>
 
-    <div class="blog-tab-panels">
+    <div>
       {% assign visible_category_count = 0 %}
       {% for category in categories %}
         {% assign category_name = category[0] %}
@@ -38,7 +37,7 @@ title: 📝 blog
           {% assign visible_category_count = visible_category_count | plus: 1 %}
           <section
             id="{{ category_name | slugify }}-panel"
-            class="blog-tab-panel{% if visible_category_count == 1 %} is-active{% endif %}"
+            class="blog-tab-panel"
             role="tabpanel"
             aria-labelledby="{{ category_name | slugify }}-tab"
             {% unless visible_category_count == 1 %}hidden{% endunless %}>
@@ -64,16 +63,11 @@ title: 📝 blog
   document.querySelectorAll('.blog-tab').forEach(function (tab) {
     tab.addEventListener('click', function () {
       document.querySelectorAll('.blog-tab').forEach(function (item) {
-        var isSelected = item === tab;
-        item.classList.toggle('is-active', isSelected);
-        item.setAttribute('aria-selected', isSelected);
-        item.setAttribute('tabindex', isSelected ? '0' : '-1');
+        item.setAttribute('aria-selected', item === tab);
       });
 
       document.querySelectorAll('.blog-tab-panel').forEach(function (panel) {
-        var isSelected = panel.id === tab.getAttribute('aria-controls');
-        panel.classList.toggle('is-active', isSelected);
-        panel.hidden = !isSelected;
+        panel.hidden = panel.id !== tab.getAttribute('aria-controls');
       });
     });
   });
