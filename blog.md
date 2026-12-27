@@ -47,19 +47,7 @@ title: 📝 blog
                 <li>
                   <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
                   <p class="date">{{ post.date | date: "%B %-d, %Y" }}</p>
-                  {% assign excerpt = post.excerpt | strip %}
-                  {% assign full_text = post.content | strip %}
-                  {% if excerpt == full_text %}
-                    {{ excerpt }}
-                  {% else %}
-                    {% capture more_link %} <a href="{{ post.url }}" aria-label="Read more: {{ post.title | escape }}">more</a>{% endcapture %}
-                    {% if excerpt contains '</p>' %}
-                      {% assign more_end = more_link | append: '</p>' %}
-                      {{ excerpt | replace: '</p>', more_end }}
-                    {% else %}
-                      {{ excerpt }}{{ more_link }}
-                    {% endif %}
-                  {% endif %}
+                  {{ post.excerpt }}
                 </li>
               {% endfor %}
             </ul>
